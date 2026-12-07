@@ -9,7 +9,9 @@ with a physics-informed neural network (PINN). It covers two tasks:
    noisy, using identical paired datasets for both methods.
 
 The experiment runs locally on CPU. Setup downloads open-source packages. The analytic
-solution generates all data. The repository has no configured remote.
+solution generates all data.
+
+The benchmark originates from the [MIT-licensed PhysAI release](https://github.com/Andrit555lol/PhysAI/tree/ce7ef6462163769ad0b94e67bb12d660a84b8be9). This standalone copy includes a [prospective sampling-window study](docs/sampling-window-study/README.md). See [AI disclosure](AI_DISCLOSURE.md) for attribution.
 
 ## Quick start (Apple Silicon / any CPU, Python 3.12, [uv](https://docs.astral.sh/uv/))
 

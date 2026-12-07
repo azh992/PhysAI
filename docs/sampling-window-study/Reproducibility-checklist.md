@@ -1,0 +1,11 @@
+# Reproducibility checklist
+- ☐ Record upstream and extension SHAs, lockfile, versions, CPU, worker count and torch threads.
+- ☐ Use a fresh output path. Preserve the full baseline CSVs, metadata and protocol.
+- ☐ Run existing tests and focused pairing, determinism, bounds and truth-isolation checks.
+- ☐ Sign and date protocol before evaluation. Archive serialized settings and hash.
+- ☐ Verify both methods receive the same within-window arrays and verify matching across windows.
+- ☐ Export all expected keys and log failures, fallbacks and retry attempts.
+- ☐ Confirm σ = 0 rows use analytic observations and scoring uses a separate grid.
+- ☐ Regenerate tables and figures from saved rows. Record missingness, denominator and contrast sign.
+- ☐ Rerun one fixed evaluation cell in a new directory. Record numeric tolerance and runtime variation.
+- ☐ Confirm references, claims, author credit and AI disclosure against source artifacts.

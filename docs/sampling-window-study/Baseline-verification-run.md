@@ -29,4 +29,19 @@ A protocol hash mismatch or a failing test would have prompted further investiga
 - Determinism: a second quick run (`results/quick-verify-2/`) matched every non-runtime cell exactly (0 differences in 26 rows).
 - `results/full/` untouched.
 
-The quick verification results matched all five predictions. Comparing newly generated values against `results/full/` requires a full protocol run and remains pending.
+The quick verification results matched all five predictions.
+
+## Full protocol results
+
+- Command: `uv run --locked physai run --out results/full-verify --workers 2`. Took 584.7 s on this 2-CPU machine (archive: 198.9 s on 8 workers).
+- Protocol hash 1597051…9d27: identical to the archive.
+- Rows: 31 forward + 70 inverse, the same set of runs as `results/full/`.
+- FD values agree with the archive to floating-point precision (largest relative difference 6e-10).
+- PINN estimates differed across the two environments. The largest relative change in `alpha_hat` was approximately 0.05%
+  (largest case: seed 1, 32 readings, SD 0.01, 0.50207 -> 0.50232).
+- Headline condition (32 readings, SD 0.01), new vs archived medians:
+  FD alpha error 0.515% vs 0.515%; PINN 0.332% vs 0.331%; FD field error 0.226% vs 0.226%; PINN 0.328% vs 0.327%.
+- The full run reproduced the reported comparisons: FD has the lower median field error in 7 of 7 conditions, and the PINN's
+  paired alpha wins are identical in every condition (3, 1, 0, 2, 2, 2, 1). Forward PINN at 4,000 steps: 0.075%, as archived.
+
+The full run reproduced the archive’s reported numerical comparisons and rankings on a second machine. Sasha’s independent Step 2 run and journal entry remain pending.

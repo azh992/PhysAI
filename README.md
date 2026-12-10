@@ -179,4 +179,4 @@ For PINN background, see [Raissi, Perdikaris, and Karniadakis (2019)](https://do
 
 ## AI assistance
 
-AI tools assisted with benchmark implementation, independent technical review, verification runs, and documentation. They also assisted with drafting the proposed sampling-window study. See [AI disclosure](AI_DISCLOSURE.md) for scope.
+AI tools assisted with benchmark implementation, independent technical review, verification runs, and documentation. They also assisted with drafting the proposed sampling-window study and the Step 4 information module and tests. See [AI disclosure](AI_DISCLOSURE.md) for scope.

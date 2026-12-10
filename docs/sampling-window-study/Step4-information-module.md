@@ -23,4 +23,4 @@ The figures describe theoretical precision across the sampled designs. Fitted pe
 
 ## Repository status
 
-The development results are recorded here. The implementation and its test suite are pending adoption into the repository. The intended locations are `src/physai/information.py` and `tests/test_information.py`.
+The development results are recorded here. The [implementation](../../src/physai/information.py) and [tests](../../tests/test_information.py) are included in the repository.

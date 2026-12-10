@@ -11,7 +11,7 @@ with a physics-informed neural network (PINN). It covers two tasks:
 The experiment runs locally on CPU. Setup downloads open-source packages. The analytic
 solution generates all data.
 
-The benchmark originates from the [MIT-licensed PhysAI release](https://github.com/Andrit555lol/PhysAI/tree/ce7ef6462163769ad0b94e67bb12d660a84b8be9). This standalone copy includes a [prospective sampling-window study](docs/sampling-window-study/README.md). See [AI disclosure](AI_DISCLOSURE.md) for attribution.
+The benchmark originates from the MIT-licensed PhysAI baseline. This standalone copy includes a [prospective sampling-window study](docs/sampling-window-study/README.md). See [AI disclosure](AI_DISCLOSURE.md) for attribution.
 
 ## Quick start (Apple Silicon / any CPU, Python 3.12, [uv](https://docs.astral.sh/uv/))
 
@@ -179,4 +179,4 @@ For PINN background, see [Raissi, Perdikaris, and Karniadakis (2019)](https://do
 
 ## AI assistance
 
-AI tools assisted with benchmark implementation, independent technical review, verification runs, and documentation. They also assisted with drafting the proposed sampling-window study. See [AI disclosure](AI_DISCLOSURE.md) for scope and [the upstream benchmark](https://github.com/Andrit555lol/PhysAI/tree/ce7ef6462163769ad0b94e67bb12d660a84b8be9) for original provenance.
+AI tools assisted with benchmark implementation, independent technical review, verification runs, and documentation. They also assisted with drafting the proposed sampling-window study. See [AI disclosure](AI_DISCLOSURE.md) for scope.

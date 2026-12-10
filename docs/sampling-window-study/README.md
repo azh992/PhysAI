@@ -16,3 +16,7 @@ See the [repository README](../../README.md#ai-assistance) for the AI assistance
 ## Step 4
 
 See the [information module summary](Step4-information-module.md) for the design and reported development checks.
+
+## Step 5
+
+See the [sensitivity map and reproduction instructions](Step5-sensitivity-map.md).

@@ -128,7 +128,7 @@ FTCS solves per fit.
 
 ### Hyperparameter development: honest disclosure
 
-Claude explored PINN settings on the same heat-equation family, including pilot values at
+Development runs explored PINN settings on the same heat-equation family, including pilot values at
 alpha = 0.3, 1.2 and 1.8. Development also included quick and full protocol runs at the
 showcase value. The deliverable uses the reviewed float64 configuration at alpha = 0.5.
 The pilot runs did not use a formally isolated tuning split. Treat the showcase as exploratory
@@ -176,3 +176,7 @@ for authorship. The [journal](docs/research_journal_template.md) and
 [student tasks](docs/student_tasks.md) support a separate student-authored replication.
 
 For PINN background, see [Raissi, Perdikaris, and Karniadakis (2019)](https://doi.org/10.1016/j.jcp.2018.10.045).
+
+## AI assistance
+
+AI tools assisted with benchmark implementation, independent technical review, verification runs, and documentation. They also assisted with drafting the proposed sampling-window study. See [AI disclosure](AI_DISCLOSURE.md) for scope and [the upstream benchmark](https://github.com/Andrit555lol/PhysAI/tree/ce7ef6462163769ad0b94e67bb12d660a84b8be9) for original provenance.

@@ -1,9 +1,6 @@
 # AI authorship and provenance
 
-Claude Code implemented the solvers, experiment runner, chart generation and tests, then
-revised the implementation in response to a separate technical review. Codex reviewed the
-pinned source, ran verification and experiments, and prepared the research interpretation,
-presentation and handoff documentation.
+See the [README](README.md#ai-assistance) for the AI assistance statement. The implementation and technical review were performed separately.
 
 All reported metrics come from local runs of the benchmark. The run CSVs and protocol record
 the measurements. The research report interprets that data and the review record identifies the

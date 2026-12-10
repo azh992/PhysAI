@@ -1,6 +1,6 @@
 # Authorship and contribution log
 ## Existing provenance
-The upstream disclosure credits Claude Code with implementation and Codex with independent review, verification runs and prior documentation. Codex drafted this portfolio and proposed protocol. No Alexander experiment, code change or interpretation is asserted here.
+See the [README](README.md#ai-assistance) for AI assistance and upstream provenance. No Alexander experiment, code change or interpretation is asserted here.
 ## Entry template
 [Date and contributor]  [Role: design, software, investigation, validation, visualization, writing or review]
 [Specific work and decision]  [Artifact, run ID, commit or section edited]

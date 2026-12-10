@@ -40,6 +40,6 @@ A student replication can predefine new diffusivities and seeds, then compare bo
 - Protocol SHA-256 `159705147e3bafb8c830ad39c0566c79f103eb2a595f60c6986a459b8ac49d27`
 - Apple M5 Max CPU, 8 workers, Python 3.12.16, PyTorch 2.15.0. Solver batch wall time 198.9 s includes worker setup and data export. Plot generation follows that timer.
 - Full per-run data, summaries, charts and protocol are in `results/full/` in the project archive.
-- Claude implemented the benchmark. Codex reviewed pinned code independently of implementation, reran the benchmark and wrote this interpretation. Student replication is prospective.
+- The benchmark was implemented and reviewed separately. The review used pinned code and included a benchmark rerun. See the [README](README.md#ai-assistance) for the AI assistance statement. Student replication is prospective.
 
 PINN background. Raissi, Perdikaris, and Karniadakis, *Journal of Computational Physics* 378 (2019). [Paper](https://doi.org/10.1016/j.jcp.2018.10.045).

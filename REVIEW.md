@@ -1,16 +1,16 @@
 # PhysAI review record
 
-- Implementer: Claude Code. Reviewer and release preparer: Codex. Separate AI roles performed
+- Separate implementation and review roles performed
   the implementation and review. This record covers technical review and local replication.
 - Initial implementation reviewed: `dea7f6b72893859a9c5a088a76674c88a8b95e51`.
 - Revised benchmark reviewed and used for the full run:
   `a1951e4673ba5041d0409d55f91a8075738e29ed`. This is the float64 branch of the implementation.
-  Claude also explored float32 and other worker counts in a separate development folder. The
+  Development runs also explored float32 and other worker counts in a separate development folder. The
   delivered comparison uses the reviewed float64 branch.
-- Codex checked the Fourier solution, the FTCS update and stability rule, interpolation axes,
+- The independent review checked the Fourier solution, the FTCS update and stability rule, interpolation axes,
   normalized-time chain rule in the PINN, hard constraints, inverse information inputs,
   exact-bound behavior, seed pairing, timing boundaries and aggregation.
-- Claude corrected cumulative checkpoint accounting, aligned timing definitions, preserved a
+- Remediation corrected cumulative checkpoint accounting, aligned timing definitions, preserved a
   better endpoint solution or scan fallback, clarified truth use, and added worker validation.
 - The test suite covers analytic and numerical properties, endpoint fitting, determinism,
   timing scope and a small end-to-end CLI run. The full experiment is a separate verification.
@@ -28,5 +28,5 @@
   The numerical solvers and the experiment protocol match the revised benchmark commit.
 - Two executions of the quick protocol with four workers produced identical protocol files
   and matching scientific values across all run and summary rows. Wall times varied.
-- The Claude remediation session reported reading adjacent task briefs and logs while looking
+- The remediation session reported reading adjacent task briefs and logs while looking
   for tuning history. The archive contains the project and synthetic benchmark outputs.

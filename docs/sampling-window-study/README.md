@@ -20,3 +20,7 @@ See the [information module summary](Step4-information-module.md) for the design
 ## Step 5
 
 See the [sensitivity map and reproduction instructions](Step5-sensitivity-map.md).
+
+## Step 6
+
+See the [paired-window implementation and pilot](Step6-implementation-and-pilot.md).

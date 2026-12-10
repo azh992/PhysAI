@@ -8,3 +8,7 @@ See the [README](README.md#ai-assistance) for AI assistance and upstream provena
 [Co-contributor or reviewer and agreed credit]
 ## Before sharing
 Confirm author list and affiliations with contributors. Separate upstream evidence, any completed student work and prospective work. Use first-person ownership only for tasks actually performed. Cite upstream and retain the license. Use this entry as a starting point for venue-specific AI disclosure.
+
+## Steps 2–6 project record
+
+Project assistance covered baseline reproduction, analytical derivation and predictions, the information module and tests, the sensitivity figure and verification, and the paired-window implementation and pilot. See the repository README for the assistance disclosure. Sasha’s personal contributions should be recorded with their own evidence as they are completed.

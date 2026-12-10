@@ -3,6 +3,7 @@ from pathlib import Path
 
 from .experiments import PROTOCOLS, run
 from .report import make_report
+from .windows import WINDOW_PROTOCOLS, run_windows
 
 
 def positive_int(text):
@@ -24,7 +25,17 @@ def main(argv=None):
     r.add_argument("--workers", type=positive_int, help="parallel processes (default: min(8, cpus))")
     rep = sub.add_parser("report", help="rebuild charts and report from an output folder")
     rep.add_argument("out", type=Path)
+    win = sub.add_parser("windows", help="early vs late sampling-window study (pilot or evaluation)")
+    win.add_argument("stage", choices=sorted(WINDOW_PROTOCOLS))
+    win.add_argument("--out", type=Path, help="output folder (default: results/window-<stage>)")
+    win.add_argument("--workers", type=positive_int, help="parallel processes (default: min(8, cpus))")
     args = ap.parse_args(argv)
+    if args.cmd == "windows":
+        wp = WINDOW_PROTOCOLS[args.stage]
+        meta = run_windows(wp, args.out or Path("results") / f"window-{wp.name}", args.workers)
+        print(f"{wp.name}: {meta['n_rows']} fits, {meta['wall_time_s']:.1f} s, "
+              f"protocol {meta['protocol_sha256'][:12]}, code {meta['code_sha'][:12]}")
+        return
     if args.cmd == "run":
         proto = PROTOCOLS["quick" if args.quick else "full"]
         out = args.out or Path("results") / proto.name

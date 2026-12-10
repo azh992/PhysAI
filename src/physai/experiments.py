@@ -65,11 +65,12 @@ PROTOCOLS = {
 }
 
 
-def eval_grid(p: Protocol):
+def eval_grid(p: Protocol, alpha_true=None):
     """Held-out evaluation grid (t > 0), independent of the random observation points."""
+    alpha_true = p.alpha_true if alpha_true is None else alpha_true
     t = np.linspace(0.0, p.problem.t_final, p.eval_nt + 1)[1:]
     x, t = np.meshgrid(np.linspace(0.0, 1.0, p.eval_nx), t)
-    return x, t, analytic(x, t, p.alpha_true, p.problem.coeffs)
+    return x, t, analytic(x, t, alpha_true, p.problem.coeffs)
 
 
 TIMING_SCOPE = {  # what runtime_s covers; the same boundaries for FD and PINN
@@ -107,11 +108,9 @@ def pinn_forward(p: Protocol, seed):
     return rows
 
 
-def inverse(p: Protocol, method, seed, n_obs, noise):
-    # Truth is used here, to synthesise data, and again below for scoring only.
-    x, t, u, z = make_observations(p.problem, p.alpha_true, seed, max(p.obs_counts))
-    data = (x[:n_obs], t[:n_obs], u[:n_obs] + noise * z[:n_obs])
-    xe, te, true = eval_grid(p)
+def fit_and_score(p: Protocol, method, data, alpha_true, pinn_seed):
+    """Estimate alpha from `data` alone, then score against `alpha_true` (scoring only)."""
+    xe, te, true = eval_grid(p, alpha_true)
     start = time.perf_counter()  # runtime_s: estimator setup + optimisation only (TIMING_SCOPE)
     if method == "FD":
         alpha_hat, cost = fd_inverse(p.problem, data, p.inverse_fd_nx)
@@ -119,13 +118,20 @@ def inverse(p: Protocol, method, seed, n_obs, noise):
         xg, tg, U = fd_field(alpha_hat, p.problem, p.inverse_fd_nx)
         pred, unit = interpolate(xg, tg, U, xe, te), "forward_solves"
     else:
-        predict, alpha_hat, seconds, _ = train_pinn(p.problem, p.pinn, p.inverse_pinn_iters, seed,
-                                                    data=data)
+        predict, alpha_hat, seconds, _ = train_pinn(p.problem, p.pinn, p.inverse_pinn_iters,
+                                                    pinn_seed, data=data)
         pred, cost, unit = predict(xe, te), p.inverse_pinn_iters, "adam_iterations"
-    return [dict(method=method, seed=seed, n_obs=n_obs, noise=noise, alpha_hat=alpha_hat,
-                 alpha_abs_err=abs(alpha_hat - p.alpha_true),
-                 alpha_rel_err=abs(alpha_hat - p.alpha_true) / p.alpha_true,
-                 field_rel_l2=rel_l2(pred, true), runtime_s=seconds, cost=cost, cost_unit=unit)]
+    return dict(alpha_hat=alpha_hat, alpha_abs_err=abs(alpha_hat - alpha_true),
+                alpha_rel_err=abs(alpha_hat - alpha_true) / alpha_true,
+                field_rel_l2=rel_l2(pred, true), runtime_s=seconds, cost=cost, cost_unit=unit)
+
+
+def inverse(p: Protocol, method, seed, n_obs, noise):
+    # Truth is used here, to synthesise data, and in fit_and_score for scoring only.
+    x, t, u, z = make_observations(p.problem, p.alpha_true, seed, max(p.obs_counts))
+    data = (x[:n_obs], t[:n_obs], u[:n_obs] + noise * z[:n_obs])
+    return [dict(method=method, seed=seed, n_obs=n_obs, noise=noise,
+                 **fit_and_score(p, method, data, p.alpha_true, seed))]
 
 
 TASKS = {"fd_forward": fd_forward, "pinn_forward": pinn_forward, "inverse": inverse}

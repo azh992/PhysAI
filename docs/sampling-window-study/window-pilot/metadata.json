@@ -1,0 +1,25 @@
+{
+  "protocol": "pilot",
+  "protocol_sha256": "dbc4c8be95c1ed23c68f5797c5bcb7f006e1813113dc8e3a0e7881775385b093",
+  "code_sha": "fb14c046c7ca012bd39569a6e0674a7e59786d3d-dirty",
+  "started_utc": "2026-12-10T17:49:37.885403+00:00",
+  "wall_time_s": 204.676299052,
+  "workers": 2,
+  "torch_threads_per_worker": 1,
+  "n_rows": 24,
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 2,
+  "versions": {
+    "physai": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  },
+  "runtime_scope": {
+    "forward": "solve/training (PINN cumulative incl. setup, excl. earlier checkpoint predictions) + evaluation-grid prediction; excludes scoring",
+    "inverse": "estimator setup + optimisation; excludes final field prediction and scoring",
+    "contention": "wall time measured inside parallel worker processes (1 torch thread each); concurrent workers share CPU, memory bandwidth and caches"
+  }
+}

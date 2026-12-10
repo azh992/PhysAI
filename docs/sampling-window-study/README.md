@@ -28,3 +28,7 @@ See the [paired-window implementation and pilot](Step6-implementation-and-pilot.
 ## Step 7
 
 See the [frozen evaluation results](Step7-evaluation-results.md).
+
+## Step 8
+
+See the [findings and evidence](FINDINGS.md) and the [post-evaluation PINN diagnostic](PINN-diffusivity-diagnostic.md).

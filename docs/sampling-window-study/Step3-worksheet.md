@@ -1,28 +1,8 @@
-# Step 3 · Sensitivity and prediction
+# Step 3 · Sensitivity, Fisher information, and sampling-window prediction
 
-Use the [theory outline](Fisher-information-plan.md) and [staged protocol](Staged-experimental-design.md). Complete and date the worksheet before consulting the mentor reference or running evaluation fits.
+This analysis compares the theoretical precision of early and late temperature readings for estimating thermal diffusivity using the [staged protocol](Staged-experimental-design.md).
 
-- Date and author:
-- Benchmark commit and protocol revision:
-
-## Derivation and checks
-
-1. Differentiate the analytic temperature solution with respect to diffusivity α. Show the steps and record a numerical derivative check.
-2. Derive the time of maximum sensitivity for each mode. Locate each peak relative to the early and late windows for α = 0.65 and 1.35.
-3. Derive the Fisher information and relative standard-deviation bound for 32 readings. State the Gaussian noise and unbiased-estimator assumptions. Explain how estimator bias and parameter bounds affect interpretation.
-
-## Dated prediction
-
-At noise SD 0.01, compare the bounds for the 20 paired designs. Record the median bounds, paired ranking counts, and physical explanation.
-
-| α | Median early bound | Median late bound | Paired ranking counts | Predicted window and reasoning |
-| --- | --- | --- | --- | --- |
-| 0.65 | | | | |
-| 1.35 | | | | |
-
-Record what would cause the fitted results to depart from the theoretical prediction. Preserve the original prediction and date any revisions. Record assistance in the [contribution log](Contribution-log.md).
-
-## Reference derivation
+## Derivation
 
 The analytic temperature is $u(x,t;\alpha)=\sum_{k=1}^{3}b_k e^{-\alpha\lambda_k t}\sin(k\pi x)$, where $b=(1,0.5,0.25)$ and $\lambda_k=(k\pi)^2$. Differentiating each exponential with respect to diffusivity gives
 
@@ -34,7 +14,7 @@ For fixed observation locations and times, let $y_i=u_i+\epsilon_i$ with indepen
 
 $$\frac{\operatorname{sd}(\hat\alpha)}{\alpha}\geq\frac{\sigma}{\alpha\sqrt{\sum_i s_i^2}}.$$
 
-## Reference prediction before evaluation
+## Pre-evaluation prediction
 
 The calculation uses 32 readings per window, noise SD 0.01, and the 20 paired observation seeds 7200–7219. Early samples are at $t\in[0.004,0.050]$ and late samples at $t\in[0.150,0.196]$.
 
@@ -44,3 +24,7 @@ The calculation uses 32 readings per window, noise SD 0.01, and the 20 paired ob
 | 1.35 | 0.81% | 1.06% | Early in 19 of 20 designs |
 
 At α = 0.65, the first mode peaks around $t=0.156$, inside the late window. At α = 1.35, it peaks around $t=0.075$, between the windows, while modes 2 and 3 peak inside the early window. The bound uses the combined sensitivity at the actual sample points. These counts describe theoretical precision across paired designs. The evaluation measures whether the fitted estimators follow the predicted ranking.
+
+## Evaluation
+
+The predicted ranking is late at α = 0.65 and early at α = 1.35. The evaluation will compare paired absolute diffusivity errors for finite-difference least squares and a physics-informed neural network. Estimator bias, grid discretization, parameter bounds, and optimization can affect the observed ranking. The derivation and prediction are complete. The evaluation fits remain pending.

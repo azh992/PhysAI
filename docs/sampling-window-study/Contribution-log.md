@@ -12,3 +12,7 @@ Confirm author list and affiliations with contributors. Separate upstream eviden
 ## Steps 2–6 project record
 
 Project assistance covered baseline reproduction, analytical derivation and predictions, the information module and tests, the sensitivity figure and verification, and the paired-window implementation and pilot. See the repository README for the assistance disclosure. Sasha’s personal contributions should be recorded with their own evidence as they are completed.
+
+## Step 7 project record
+
+Project assistance covered run logging, the protocol freeze, execution of the evaluation, and paired analysis. See the repository README for the assistance disclosure. Independent student interpretation remains to be recorded.

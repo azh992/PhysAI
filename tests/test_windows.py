@@ -7,7 +7,7 @@ import physai.experiments as experiments
 from physai.experiments import PROTOCOLS
 from physai.heat import Problem, analytic
 from physai.pinn import train_pinn
-from physai.windows import WINDOW_PROTOCOLS, window_fit, window_observations
+from physai.windows import WINDOW_PROTOCOLS, _run, window_fit, window_observations
 
 P = Problem()
 
@@ -77,6 +77,37 @@ def test_frozen_evaluation_matrix_and_pilot_scope():
     assert ev.alphas == (0.65, 1.35) and ev.seeds == tuple(range(7200, 7220))
     assert pilot.alphas == (0.5,) and pilot.seeds == (7100, 7101)
     assert not set(pilot.seeds) & set(ev.seeds)  # development seeds never touch evaluation
+
+
+def _stub_fd(monkeypatch, *results):
+    calls = iter(results)
+
+    def fake_fd(problem, data, nx):
+        r = next(calls)
+        if isinstance(r, Exception):
+            raise r
+        return r, 1
+
+    monkeypatch.setattr(experiments, "fd_inverse", fake_fd)
+
+
+def test_stage4_error_is_kept_and_retried_once_with_identical_inputs(monkeypatch):
+    _stub_fd(monkeypatch, RuntimeError("worker lost"), 0.66)
+    job = (WINDOW_PROTOCOLS["evaluation"], "FD", 0.65, 7200, "early", 0.01)
+    first, second = _run(job)
+    assert first["run_id"] == second["run_id"] == "FD-a0.65-s7200-early-sd0.01"
+    assert (first["attempt"], first["status"]) == (1, "error") and "worker lost" in first["reason"]
+    assert (second["attempt"], second["status"], second["near_bound"]) == (2, "ok", False)
+    assert second["n_obs"] == 32 and second["pinn_seed"] == ""
+
+
+def test_stage4_flags_nonfinite_and_marks_near_bound(monkeypatch):
+    _stub_fd(monkeypatch, float("nan"), 1.9995)
+    job = (WINDOW_PROTOCOLS["evaluation"], "FD", 1.35, 7201, "late", 0.03)
+    [nan_row] = _run(job)
+    assert (nan_row["status"], nan_row["reason"]) == ("flagged", "nonfinite output")
+    [edge_row] = _run(job)
+    assert edge_row["status"] == "ok" and edge_row["near_bound"] is True  # diagnostic only
 
 
 def test_benchmark_protocol_hash_unchanged_by_refactor():

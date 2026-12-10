@@ -14,3 +14,12 @@ Use inverse FTCS nx = 64, 12-point geometric scan and bounded refinement, with t
 Define e = |α̂ − α|/α and d = e_late − e_early. Positive d favors early. For each α × method at σ = 0.01 report median d, quartiles, early/late/tie counts (tie if |d| ≤ 10⁻¹²), and the 2.5th and 97.5th percentiles of 10,000 seed-block bootstrap medians (PCG64 seed 9301). Use complete pairs within each stratum and list excluded counts by window and reason. Intervals are descriptive and unadjusted across strata. If comparing methods directly, compute d_PINN − d_FD within the same seeds with both pairs complete. Secondary strata are exploratory. Plot all paired differences, held-out field error and fit-time distributions. Include the hardware, timer boundaries and concurrency.
 ## Sensitivity and optional placement
 Plot ∂u/∂α = −t Σₖ bₖ(kπ)² exp(−α(kπ)²t) sin(kπx). At positive Gaussian noise SD, Σᵢ(∂u/∂α)²/σ² is local Fisher information for α with the assumed model. Use it to interpret timing effects without conditioning estimates on truth. For a clean-case numerical check, repeat preselected FD fits at nx = 128 and label them diagnostic. For a separate optional placement study fix t, n and σ, compare uniform interior positions with a fixed sensitivity-guided layout selected at prior midpoint α = 1.05, hold the noise vector and seeds fixed, and report that comparison separately.
+
+## Freeze record
+- Frozen: 2026-12-10T19:15Z, before any evaluation fit was run.
+- Frozen by: Project verification, at the mentor's request. The student has not yet reviewed this freeze.
+- Evaluation protocol SHA-256 (`physai.windows.WINDOW_PROTOCOLS["evaluation"].sha256()`): `049746bc494258a00d7ff5c29d72f7b019df6b628bcafa05d24493d6c975709b`.
+- Design unchanged from Stages 2–4: α ∈ {0.65, 1.35}, seeds 7200–7219, 32 readings per window, σ ∈ {0, 0.01, 0.03}, 480 fits (240 PINN). No resource-driven sample adjustment.
+- Change before freezing: Stage 4 logging (run ID, seeds, n, attempt, status, reason, one retry, nonfinite and near-bound flags) was added to the runner after the pilot. It changes no estimator, setting or data.
+- Departure from plan: 2 workers instead of the planned 8 (the available machine). This affects wall time only; fit times are recorded per run.
+- The pilot (α = 0.5, seeds 7100–7101) informed only timing and logging; no design choice was changed after seeing its values.

@@ -24,3 +24,7 @@ See the [sensitivity map and reproduction instructions](Step5-sensitivity-map.md
 ## Step 6
 
 See the [paired-window implementation and pilot](Step6-implementation-and-pilot.md).
+
+## Step 7
+
+See the [frozen evaluation results](Step7-evaluation-results.md).

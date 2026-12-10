@@ -25,6 +25,9 @@ from .heat import analytic
 WINDOW_STARTS = {"early": 0.004, "late": 0.150}
 WINDOW_WIDTH = 0.046
 METHODS = ("PINN", "FD")
+COLUMNS = ("run_id", "method", "alpha_true", "seed", "pinn_seed", "window", "noise", "n_obs",
+           "alpha_hat", "alpha_abs_err", "alpha_rel_err", "field_rel_l2", "runtime_s", "cost",
+           "cost_unit", "attempt", "status", "reason", "near_bound")
 
 
 @dataclass(frozen=True)
@@ -74,7 +77,27 @@ def window_fit(wp: WindowProtocol, method, alpha, seed, window, sigma):
 
 
 def _run(job):
-    return window_fit(*job)
+    """Stage 4: one row per attempt; an exception is retried once with identical inputs."""
+    wp, method, alpha, seed, window, sigma = job
+    ident = dict(run_id=f"{method}-a{alpha}-s{seed}-{window}-sd{sigma}", method=method,
+                 alpha_true=alpha, seed=seed,
+                 pinn_seed=seed + wp.pinn_seed_offset if method == "PINN" else "",
+                 window=window, noise=sigma, n_obs=wp.n_obs)
+    rows = []
+    for attempt in (1, 2):
+        try:
+            fit = window_fit(*job)
+        except Exception as exc:  # infrastructure or solver error: keep the row, retry once
+            rows.append(dict(ident, attempt=attempt, status="error", reason=repr(exc)[:200]))
+            continue
+        metrics = [fit[k] for k in ("alpha_hat", "alpha_rel_err", "field_rel_l2", "runtime_s")]
+        lo, hi = wp.base.problem.alpha_bounds
+        near = min(abs(fit["alpha_hat"] - lo), abs(fit["alpha_hat"] - hi)) <= 1e-3
+        status, reason = ("flagged", "nonfinite output") if not np.all(np.isfinite(metrics)) else ("ok", "")
+        fit = {k: v for k, v in fit.items() if k not in ident and k != "seed"}
+        rows.append(dict(ident, **fit, attempt=attempt, status=status, reason=reason, near_bound=near))
+        break
+    return rows
 
 
 def code_sha():
@@ -83,9 +106,11 @@ def code_sha():
                              check=True).stdout.strip()
         dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
                                capture_output=True, text=True, check=True).stdout.strip()
-        return sha + ("-dirty" if dirty else "")
+        tree = subprocess.run(["git", "rev-parse", "HEAD^{tree}"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+        return sha + ("-dirty" if dirty else ""), tree
     except (OSError, subprocess.SubprocessError):
-        return "unknown"
+        return "unknown", "unknown"
 
 
 def run_windows(wp: WindowProtocol, out: Path, workers=None):
@@ -93,11 +118,17 @@ def run_windows(wp: WindowProtocol, out: Path, workers=None):
     workers = workers or min(8, os.cpu_count() or 1)
     started, t0 = datetime.now(timezone.utc), time.perf_counter()
     with ProcessPoolExecutor(workers, initializer=_init_worker) as pool:
-        rows = list(pool.map(_run, wp.jobs()))  # map preserves job order -> stable CSV
+        attempts = pool.map(_run, wp.jobs())  # map preserves job order -> stable CSV
+        rows = [{c: r.get(c, "") for c in COLUMNS} for job_rows in attempts for r in job_rows]
     write_csv(out / "window_runs.csv", rows)
     (out / "protocol.json").write_text(wp.to_json())
+    commit, tree = code_sha()
+    statuses = [r["status"] for r in rows]
     meta = dict(
-        protocol=wp.name, protocol_sha256=wp.sha256(), code_sha=code_sha(),
+        protocol=wp.name, protocol_sha256=wp.sha256(), code_sha=commit, code_tree_sha=tree,
+        n_jobs=len(wp.jobs()), n_ok=statuses.count("ok"), n_flagged=statuses.count("flagged"),
+        n_error_attempts=statuses.count("error"),
+        n_near_bound=sum(r["near_bound"] is True for r in rows),
         started_utc=started.isoformat(), wall_time_s=time.perf_counter() - t0, workers=workers,
         torch_threads_per_worker=1, n_rows=len(rows), python=sys.version.split()[0],
         platform=platform.platform(), cpu_model=cpu_model(), logical_cpus=os.cpu_count(),

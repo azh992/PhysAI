@@ -12,3 +12,7 @@ The PhysAI benchmark in this repository was adapted from an MIT-licensed baselin
 ## AI assistance
 
 See the [repository README](../../README.md#ai-assistance) for the AI assistance statement. Record project contributions in the [contribution log](Contribution-log.md).
+
+## Step 4
+
+See the [information module summary](Step4-information-module.md) for the design and reported development checks.

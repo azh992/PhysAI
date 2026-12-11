@@ -1,0 +1,60 @@
+
+noise SD 0.01 (PRIMARY): found = |x0_hat - x0| <= 0.05
+design        alpha x0     found     95% Wilson  pred  med|dx0| med a err% far>0.2 sd/CRB (found)
+scattered     0.6   0.3    20/20 [  84%,  100%]  100%    0.0064       0.66       0           0.81
+scattered     0.6   0.55   20/20 [  84%,  100%]  100%    0.0092       0.47       0           1.12
+scattered     0.6   0.75   20/20 [  84%,  100%]  100%    0.0126       0.72       0           1.47
+scattered     1.2   0.3    20/20 [  84%,  100%]   98%    0.0131       0.75       0           0.72
+scattered     1.2   0.55   20/20 [  84%,  100%]   99%    0.0163       0.53       0           1.11
+scattered     1.2   0.75   17/20 [  64%,   95%]   96%    0.0187       0.78       0           0.82
+four_sensors  0.6   0.3    20/20 [  84%,  100%]  100%    0.0043       0.57       0           0.92
+four_sensors  0.6   0.55   20/20 [  84%,  100%]  100%    0.0076       0.57       0           1.20
+four_sensors  0.6   0.75   20/20 [  84%,  100%]  100%    0.0091       0.64       0           1.11
+four_sensors  1.2   0.3    20/20 [  84%,  100%]  100%    0.0113       0.64       0           0.90
+four_sensors  1.2   0.55   20/20 [  84%,  100%]  100%    0.0149       0.64       0           1.13
+four_sensors  1.2   0.75   19/20 [  76%,   99%]   99%    0.0177       0.60       0           1.07
+two_sensors   0.6   0.3    19/20 [  76%,   99%]   54%    0.0133       1.06       0           0.34
+two_sensors   0.6   0.55    0/20 [  -0%,   16%]  100%    0.2630       9.12      20            nan
+two_sensors   0.6   0.75   20/20 [  84%,  100%]  100%    0.0066       0.54       0           1.19
+two_sensors   1.2   0.3    17/20 [  64%,   95%]   65%    0.0219       0.93       0           0.43
+two_sensors   1.2   0.55   20/20 [  84%,  100%]  100%    0.0072       0.41       0           1.23
+two_sensors   1.2   0.75    5/20 [  11%,   47%]   99%    0.1306       3.72       0           0.97
+  paired: seeds where four_sensors has smaller |dx0| than scattered / than two_sensors, per truth
+    a=0.6 x0=0.3: four beats scattered 14/20, four beats two 16/20
+    a=0.6 x0=0.55: four beats scattered 13/20, four beats two 20/20
+    a=0.6 x0=0.75: four beats scattered 13/20, four beats two 8/20
+    a=1.2 x0=0.3: four beats scattered 12/20, four beats two 15/20
+    a=1.2 x0=0.55: four beats scattered 13/20, four beats two 9/20
+    a=1.2 x0=0.75: four beats scattered 11/20, four beats two 17/20
+
+noise SD 0.03 (secondary): found = |x0_hat - x0| <= 0.05
+design        alpha x0     found     95% Wilson  pred  med|dx0| med a err% far>0.2 sd/CRB (found)
+scattered     0.6   0.3    18/20 [  70%,   97%]   86%    0.0216       1.94       0           0.70
+scattered     0.6   0.55   18/20 [  70%,   97%]   89%    0.0255       1.76       0           0.94
+scattered     0.6   0.75   12/20 [  39%,   78%]   80%    0.0363       2.08       0           0.67
+scattered     1.2   0.3    11/20 [  34%,   74%]   56%    0.0399       1.88       1           0.44
+scattered     1.2   0.55   14/20 [  48%,   85%]   63%    0.0360       1.46       0           0.53
+scattered     1.2   0.75    6/20 [  15%,   52%]   51%    0.0721       2.08       2           0.39
+four_sensors  0.6   0.3    19/20 [  76%,   99%]   95%    0.0133       1.71       0           0.81
+four_sensors  0.6   0.55   19/20 [  76%,   99%]   95%    0.0222       1.62       0           1.06
+four_sensors  0.6   0.75   16/20 [  58%,   92%]   89%    0.0274       2.25       0           0.81
+four_sensors  1.2   0.3    14/20 [  48%,   85%]   70%    0.0349       2.04       1           0.57
+four_sensors  1.2   0.55   13/20 [  43%,   82%]   72%    0.0395       1.70       0           0.69
+four_sensors  1.2   0.75    8/20 [  22%,   61%]   61%    0.0578       1.69       1           0.45
+two_sensors   0.6   0.3    15/20 [  53%,   89%]   19%    0.0205       1.98       0           0.11
+two_sensors   0.6   0.55    4/20 [   8%,   42%]   98%    0.2537       7.83      15           0.97
+two_sensors   0.6   0.75   16/20 [  58%,   92%]   92%    0.0210       1.76       0           0.73
+two_sensors   1.2   0.3    11/20 [  34%,   74%]   25%    0.0425       1.88       0           0.12
+two_sensors   1.2   0.55   13/20 [  43%,   82%]   79%    0.0220       1.22       0           0.56
+two_sensors   1.2   0.75    6/20 [  15%,   52%]   62%    0.1377       3.53       3           0.34
+  paired: seeds where four_sensors has smaller |dx0| than scattered / than two_sensors, per truth
+    a=0.6 x0=0.3: four beats scattered 13/20, four beats two 13/20
+    a=0.6 x0=0.55: four beats scattered 11/20, four beats two 17/20
+    a=0.6 x0=0.75: four beats scattered 13/20, four beats two 9/20
+    a=1.2 x0=0.3: four beats scattered 10/20, four beats two 14/20
+    a=1.2 x0=0.55: four beats scattered 11/20, four beats two 10/20
+    a=1.2 x0=0.75: four beats scattered 12/20, four beats two 13/20
+
+far-off fits (|dx0| > 0.2): 43 | where: [('four_sensors', '1.2', '0.3', '0.03'), ('four_sensors', '1.2', '0.75', '0.03'), ('scattered', '1.2', '0.3', '0.03'), ('scattered', '1.2', '0.75', '0.03'), ('two_sensors', '0.6', '0.55', '0.01'), ('two_sensors', '0.6', '0.55', '0.03'), ('two_sensors', '1.2', '0.75', '0.03')]
+x0_hat of far-off fits: [0.408, 0.503, 0.506, 0.506, 0.533, 0.539, 0.548, 0.55, 0.759, 0.763, 0.788, 0.795, 0.796, 0.798, 0.799, 0.804, 0.808, 0.808, 0.808, 0.808, 0.809, 0.811, 0.811, 0.813, 0.813, 0.813, 0.813, 0.813, 0.814, 0.816]
+median fit time s: 2.1129813215000013

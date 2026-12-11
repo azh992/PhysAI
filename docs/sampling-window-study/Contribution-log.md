@@ -20,3 +20,7 @@ Project assistance covered run logging, the protocol freeze, execution of the ev
 ## Robust-design follow-up
 
 Project assistance covered the December 11, 2026 protocol, implementation, FTCS run and analysis. See the [study record](../robust-design-study/README.md) for the pre-fit settings and later narrative. No independent contribution by Alexander is recorded for this follow-up.
+
+## Heat-source localization follow-up
+
+Project assistance covered the forward model, verification tests, frozen predictions, 720-fit evaluation, and post-evaluation diagnostic. No independent contribution by Alexander is recorded for this follow-up. See the [study record](../defect-localization-study/README.md).

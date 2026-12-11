@@ -1,0 +1,48 @@
+
+noise SD 0.01 (PRIMARY): paired difference in relative alpha error, points; negative favours robust
+  a=0.15 robust-random n=20 median -0.293  95% [-0.832, -0.016]  robust wins 14/20
+  a=0.15 robust-single n=20 median -0.380  95% [-0.619, -0.240]  robust wins 17/20
+  a=0.6  robust-random n=20 median -0.104  95% [-0.184, +0.029]  robust wins 13/20
+  a=0.6  robust-single n=20 median +0.105  95% [+0.026, +0.183]  robust wins 3/20
+  a=1.05 robust-random n=20 median -0.113  95% [-0.175, +0.081]  robust wins 13/20
+  a=1.05 robust-single n=20 median +0.141  95% [+0.012, +0.246]  robust wins 5/20
+  a=1.8  robust-random n=20 median -0.248  95% [-0.490, +0.064]  robust wins 13/20
+  a=1.8  robust-single n=20 median +0.109  95% [-0.146, +0.301]  robust wins 9/20
+  median relative error (%) per design; and spread (sd of signed error) / mean bound
+    random a=0.15 median err  0.787  sd  1.281  bound  1.142  sd/bound  1.12  bias -0.113
+    random a=0.6  median err  0.564  sd  0.805  bound  0.763  sd/bound  1.05  bias -0.046
+    random a=1.05 median err  0.628  sd  0.751  bound  0.762  sd/bound  0.99  bias -0.032
+    random a=1.8  median err  0.827  sd  0.895  bound  0.902  sd/bound  0.99  bias -0.033
+    single a=0.15 median err  0.896  sd  1.209  bound  1.201  sd/bound  1.01  bias +0.051
+    single a=0.6  median err  0.377  sd  0.509  bound  0.506  sd/bound  1.01  bias +0.029
+    single a=1.05 median err  0.346  sd  0.468  bound  0.465  sd/bound  1.01  bias +0.013
+    single a=1.8  median err  0.357  sd  0.501  bound  0.498  sd/bound  1.01  bias -0.001
+    robust a=0.15 median err  0.517  sd  0.672  bound  0.638  sd/bound  1.05  bias -0.026
+    robust a=0.6  median err  0.396  sd  0.639  bound  0.638  sd/bound  1.00  bias -0.051
+    robust a=1.05 median err  0.410  sd  0.620  bound  0.639  sd/bound  0.97  bias -0.070
+    robust a=1.8  median err  0.388  sd  0.632  bound  0.665  sd/bound  0.95  bias -0.098
+  worst median error over tested alpha (%): {'random': np.float64(0.827), 'single': np.float64(0.896), 'robust': np.float64(0.517)}
+
+noise SD 0.03 (secondary): paired difference in relative alpha error, points; negative favours robust
+  a=0.15 robust-random n=20 median -0.809  95% [-2.339, +0.009]  robust wins 14/20
+  a=0.15 robust-single n=20 median -1.106  95% [-1.821, -0.722]  robust wins 17/20
+  a=0.6  robust-random n=20 median -0.361  95% [-0.655, +0.032]  robust wins 14/20
+  a=0.6  robust-single n=20 median +0.244  95% [+0.163, +0.376]  robust wins 0/20
+  a=1.05 robust-random n=20 median -0.318  95% [-0.513, +0.070]  robust wins 13/20
+  a=1.05 robust-single n=20 median +0.349  95% [-0.018, +0.651]  robust wins 7/20
+  a=1.8  robust-random n=20 median -0.717  95% [-1.488, +0.188]  robust wins 12/20
+  a=1.8  robust-single n=20 median +0.192  95% [-0.300, +0.889]  robust wins 8/20
+  median relative error (%) per design; and spread (sd of signed error) / mean bound
+    random a=0.15 median err  2.273  sd  3.863  bound  3.426  sd/bound  1.13  bias -0.157
+    random a=0.6  median err  1.721  sd  2.401  bound  2.290  sd/bound  1.05  bias -0.061
+    random a=1.05 median err  1.981  sd  2.239  bound  2.285  sd/bound  0.98  bias -0.007
+    random a=1.8  median err  2.567  sd  2.684  bound  2.707  sd/bound  0.99  bias +0.051
+    single a=0.15 median err  2.688  sd  3.631  bound  3.604  sd/bound  1.01  bias +0.204
+    single a=0.6  median err  1.132  sd  1.530  bound  1.518  sd/bound  1.01  bias +0.096
+    single a=1.05 median err  1.039  sd  1.405  bound  1.394  sd/bound  1.01  bias +0.077
+    single a=1.8  median err  1.113  sd  1.506  bound  1.493  sd/bound  1.01  bias +0.071
+    robust a=0.15 median err  1.614  sd  2.022  bound  1.914  sd/bound  1.06  bias +0.101
+    robust a=0.6  median err  1.365  sd  1.918  bound  1.913  sd/bound  1.00  bias +0.037
+    robust a=1.05 median err  1.213  sd  1.858  bound  1.916  sd/bound  0.97  bias -0.013
+    robust a=1.8  median err  1.161  sd  1.894  bound  1.996  sd/bound  0.95  bias -0.074
+  worst median error over tested alpha (%): {'random': np.float64(2.567), 'single': np.float64(2.688), 'robust': np.float64(1.614)}

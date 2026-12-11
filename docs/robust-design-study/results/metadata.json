@@ -1,0 +1,13 @@
+{
+ "protocol_sha256": "f338fa03988905af75989802238d00197b6486202e1462a3498c929220efbb3a",
+ "code_sha": "ecb3370c49f44c1b627fdf788d820c580e5ff06a",
+ "code_tree_sha": "75f1c973d31e2a5ee95636c8b1e65536f8947680",
+ "n_jobs": 480,
+ "statuses": {
+  "ok": 480,
+  "flagged": 0,
+  "error": 0
+ },
+ "near_bound": 0,
+ "wall_time_s": 53.128086474999975
+}

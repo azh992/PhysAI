@@ -16,3 +16,7 @@ Project assistance covered baseline reproduction, analytical derivation and pred
 ## Step 7 project record
 
 Project assistance covered run logging, the protocol freeze, execution of the evaluation, and paired analysis. See the repository README for the assistance disclosure. Independent student interpretation remains to be recorded.
+
+## Robust-design follow-up
+
+Project assistance covered the December 11, 2026 protocol, implementation, FTCS run and analysis. See the [study record](../robust-design-study/README.md) for the pre-fit settings and later narrative. No independent contribution by Alexander is recorded for this follow-up.

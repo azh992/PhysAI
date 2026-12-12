@@ -15,3 +15,7 @@ PhysAI uses sparse synthetic temperature readings to estimate a hidden parameter
 Open **CMS Histograms** from the [portal](https://opendata.cern.ch/). Choose an example distribution, then compare it before and after an available event selection. Record the dataset, selection, and changes in the distribution. Explain how this selection question differs from choosing observation times in PhysAI.
 
 This is an external learning resource. The PhysAI experiments reported in this repository use synthetic heat-equation data.
+
+## Worked example
+
+See the [CMS dimuon selection study](../cern-dimuon-study/README.md) for a reproducible analysis of how a tighter event selection changes the mass distribution.

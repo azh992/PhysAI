@@ -1,0 +1,33 @@
+{
+  "input_sha256": "7782778f8417d2c732f4a64efcbfceb6192c97c3bcfd21c0cf1322d38ed965d1",
+  "baseline_events": 10000,
+  "tight_events": 6397,
+  "baseline_core_events": 8259,
+  "tight_core_events": 5896,
+  "metrics": [
+    "median_GeV",
+    "iqr_GeV"
+  ],
+  "baseline": [
+    90.679070833849,
+    3.423674933508238
+  ],
+  "tight": [
+    90.81724312226987,
+    3.2357615557125
+  ],
+  "tight_minus_baseline": [
+    0.1381722884208756,
+    -0.1879133777957378
+  ],
+  "paired_bootstrap_95pct": [
+    [
+      0.09179983143513262,
+      0.17823126684630136
+    ],
+    [
+      -0.2585195291693065,
+      -0.12005432431793009
+    ]
+  ]
+}

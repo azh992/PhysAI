@@ -13,6 +13,11 @@ solution generates all data.
 
 The benchmark originates from the MIT-licensed PhysAI baseline. This standalone copy includes a [prospective sampling-window study](docs/sampling-window-study/README.md). See [AI disclosure](AI_DISCLOSURE.md) for attribution.
 
+## Real-data companion studies
+
+- [CERN CMS dimuon selection](docs/cern-dimuon-study/README.md) compares event selections on real detector data.
+- [Jefferson Lab CLAS angular coverage](docs/jlab-clas-study/README.md) tests how restricted measurement coverage affects extrapolation.
+
 ## Quick start (Apple Silicon / any CPU, Python 3.12, [uv](https://docs.astral.sh/uv/))
 
 ```bash

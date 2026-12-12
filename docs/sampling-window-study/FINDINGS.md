@@ -25,3 +25,10 @@ These are descriptive comparisons from one synthetic model, fixed settings, and 
 - [Post-evaluation PINN diagnostic](PINN-diffusivity-diagnostic.md)
 
 The records support project-level claims. Personal replication, derivation and interpretation should be credited only when independently documented.
+
+## Real-data companion studies
+
+- [CERN CMS dimuon selection](../cern-dimuon-study/README.md) asks how a tighter momentum selection changes a reconstructed mass distribution. The cut retained 6,397 of 10,000 events. In the fixed 80–100 GeV region, the median rose by 0.138 GeV and the interquartile range narrowed by 0.188 GeV.
+- [Jefferson Lab CLAS angular coverage](../jlab-clas-study/README.md) asks what happens when a fit sees only forward angles. At one backward angle, the published cross section was 0.553 μb. The all-angle fit gave 0.561 μb, while forward-only extrapolation gave an unphysical −0.207 μb and about 11 times the statistical fit uncertainty.
+
+The three studies examine timing, event selection, and angular coverage. The companion studies use published data and have their own protocols and scope. Alexander’s documented independent contribution is his reproduction of the 480-fit heat-equation evaluation.

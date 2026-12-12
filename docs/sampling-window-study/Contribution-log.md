@@ -27,4 +27,4 @@ Project assistance covered the forward model, verification tests, frozen predict
 
 ## Independent Mac reproduction by Alexander (Sasha)
 
-**Performed by: Alexander (Sasha).** He personally ran the frozen sampling-window evaluation on December 11, 2026, using a Mac and checkout `55ae3bb5edb98334f929ba6e657038cca53a1085`. The checkout passed 37 tests. All 480 fits succeeded on the first attempt with no flags or near-bound estimates (454.5 seconds, eight workers). The primary finite-difference comparisons reproduced to the displayed precision. The portfolio contains the raw CSV, protocol, metadata, and paired summary for this run.
+**Run by Alexander (Sasha), assisted by AI.** He personally ran the frozen sampling-window evaluation on December 11, 2026, using a Mac and checkout `55ae3bb5edb98334f929ba6e657038cca53a1085`. The checkout passed 37 tests. All 480 fits succeeded on the first attempt with no flags or near-bound estimates (454.5 seconds, eight workers). The primary finite-difference comparisons reproduced to the displayed precision. The portfolio contains the raw CSV, protocol, metadata, and paired summary for this run.

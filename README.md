@@ -180,3 +180,5 @@ For PINN background, see [Raissi, Perdikaris, and Karniadakis (2019)](https://do
 ## AI assistance
 
 AI tools assisted with benchmark implementation, independent technical review, verification runs, and documentation. They also assisted with drafting the proposed sampling-window study and the Step 4 information module and tests. See [AI disclosure](AI_DISCLOSURE.md) for scope.
+
+The December 11 evaluation was run by Alexander (Sasha), assisted by AI. See the [contribution log](docs/sampling-window-study/Contribution-log.md) for the run record.

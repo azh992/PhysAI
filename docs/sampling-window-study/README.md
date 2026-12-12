@@ -2,16 +2,16 @@
 
 This study asks whether early or late samples better identify diffusivity under a fixed observation budget. The experiment is proposed. See the [staged protocol](Staged-experimental-design.md), [background reading](Literature-and-references.md), [contribution log](Contribution-log.md) and [reproducibility checklist](Reproducibility-checklist.md).
 
-The PhysAI benchmark in this repository was adapted from an MIT-licensed baseline. See the root AI disclosure for the existing benchmark’s provenance. Its archived synthetic results predate the sampling-window study.
+The PhysAI benchmark in this repository was adapted from an MIT-licensed baseline. See the root provenance record for the existing benchmark’s provenance. Its archived synthetic results predate the sampling-window study.
 
 ## Supporting materials
 
 - [Fisher-information plan](Fisher-information-plan.md) describes the proposed analysis and research steps.
 - [Baseline verification](Baseline-verification-run.md) records the quick verification. Sasha’s independent replication remains a separate task.
 
-## AI assistance
+## Project provenance
 
-See the [repository README](../../README.md#ai-assistance) for the AI assistance statement. Record project contributions in the [contribution log](Contribution-log.md).
+See the [repository README](../../README.md#ai-assistance) for the assistance disclosure. Record project contributions in the [contribution log](Contribution-log.md).
 
 ## Step 4
 

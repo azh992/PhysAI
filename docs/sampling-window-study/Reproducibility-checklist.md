@@ -8,4 +8,4 @@
 - ☐ Confirm σ = 0 rows use analytic observations and scoring uses a separate grid.
 - ☐ Regenerate tables and figures from saved rows. Record missingness, denominator and contrast sign.
 - ☐ Rerun one fixed evaluation cell in a new directory. Record numeric tolerance and runtime variation.
-- ☐ Confirm references, claims, author credit and AI disclosure against source artifacts.
+- ☐ Confirm references, claims, author credit and disclosure against source artifacts.

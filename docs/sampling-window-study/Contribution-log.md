@@ -1,13 +1,13 @@
 # Authorship and contribution log
 ## Existing provenance
-See the [README](README.md#ai-assistance) for AI assistance and upstream provenance. No Alexander experiment, code change or interpretation is asserted here.
+See the [README](README.md#ai-assistance) for the assistance disclosure and upstream provenance. No Alexander experiment, code change or interpretation is asserted here.
 ## Entry template
 [Date and contributor]  [Role: design, software, investigation, validation, visualization, writing or review]
 [Specific work and decision]  [Artifact, run ID, commit or section edited]
-[AI tool, what it assisted with, and what the contributor verified]
+[Assistance received and what the contributor verified]
 [Co-contributor or reviewer and agreed credit]
 ## Before sharing
-Confirm author list and affiliations with contributors. Separate upstream evidence, any completed student work and prospective work. Use first-person ownership only for tasks actually performed. Cite upstream and retain the license. Use this entry as a starting point for venue-specific AI disclosure.
+Confirm author list and affiliations with contributors. Separate upstream evidence, any completed student work and prospective work. Use first-person ownership only for tasks actually performed. Cite upstream and retain the license. Use this entry as a starting point for venue-specific disclosure.
 
 ## Steps 2–6 project record
 
@@ -27,4 +27,4 @@ Project assistance covered the forward model, verification tests, frozen predict
 
 ## Independent Mac reproduction by Alexander (Sasha)
 
-**Run by Alexander (Sasha), assisted by AI.** He personally ran the frozen sampling-window evaluation on December 11, 2026, using a Mac and checkout `55ae3bb5edb98334f929ba6e657038cca53a1085`. The checkout passed 37 tests. All 480 fits succeeded on the first attempt with no flags or near-bound estimates (454.5 seconds, eight workers). The primary finite-difference comparisons reproduced to the displayed precision. The portfolio contains the raw CSV, protocol, metadata, and paired summary for this run.
+**Run by Alexander (Sasha).** He personally ran the frozen sampling-window evaluation on December 11, 2026, using a Mac and checkout `55ae3bb5edb98334f929ba6e657038cca53a1085`. The checkout passed 37 tests. All 480 fits succeeded on the first attempt with no flags or near-bound estimates (454.5 seconds, eight workers). The primary finite-difference comparisons reproduced to the displayed precision. The portfolio contains the raw CSV, protocol, metadata, and paired summary for this run.

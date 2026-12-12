@@ -19,3 +19,5 @@ This is an external learning resource. The PhysAI experiments reported in this r
 ## Worked example
 
 See the [CMS dimuon selection study](../cern-dimuon-study/README.md) for a reproducible analysis of how a tighter event selection changes the mass distribution.
+
+See also the [Jefferson Lab CLAS angular-coverage study](../jlab-clas-study/README.md), which uses a published cross-section table.

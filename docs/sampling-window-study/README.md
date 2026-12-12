@@ -38,3 +38,7 @@ See the [findings and evidence](FINDINGS.md) and the [post-evaluation PINN diagn
 See the [robust sensor-placement study](../robust-design-study/README.md).
 
 See also the [heat-source localization study](../defect-localization-study/README.md).
+
+## External learning resource
+
+[CERN Open Data and scientific inference](CERN-open-data.md)
